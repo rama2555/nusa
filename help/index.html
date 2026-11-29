@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com https://nusa-license.nusa-labs.workers.dev https://script.google.com https://script.googleusercontent.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Help · Nusa</title>
+<meta name="description" content="Connect Ask Nusa and Google Calendar, quick answers, and feedback.">
+<meta name="theme-color" content="#050608">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Help · Nusa">
+<meta property="og:description" content="Connect Ask Nusa and Google Calendar, quick answers, and feedback.">
+<meta property="og:image" content="https://rama2555.github.io/nusa/assets/nusa-icon.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="preload" as="image" href="../assets/wallpaper.webp">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="brand" href=".././"><img class="bico" src="../assets/nusa-icon.png" alt="" width="32" height="32">Nusa</a>
+<nav class="navl" aria-label="Main"><a href="../#features">Features</a><a href="../pro/">Nusa Pro</a><a href="../whats-new/">What’s new</a><a href="../help/" aria-current="page">Help</a></nav>
+<div class="navr"><div class="lang" role="group" aria-label="Language"><span class="lang-th" aria-hidden="true"></span><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="id" aria-pressed="false">ID</button></div><a class="get" href="../download/">Get Nusa</a><button class="menu" type="button" aria-label="Menu">☰</button></div>
+</div></header>
+<main>
+
+<section class="page-head"><div class="glowbg"></div><div class="wrap">
+<p class="kick r">Help</p><h1 class="h1 r blur" style="font-size:clamp(46px,7vw,92px)">How can we help?</h1>
+<p class="lede r">Set up the Pro features in a few steps, find quick answers, or send a message.</p>
+</div></section>
+<div class="wrap">
+<section class="prose r" id="ask-nusa" style="margin-top:70px"><h2>Connect Ask Nusa <span class="tag pro">PRO</span></h2>
+<div class="steps">
+<div class="step"><div><b>Open Google AI Studio</b><span>Go to aistudio.google.com, sign in with your Google account and choose Get API key. A key for the free tier costs nothing.</span></div></div>
+<div class="step"><div><b>Create and copy your key</b><span>Choose Create API key, then Copy. Keep it private: it works like a password for your Gemini quota.</span></div></div>
+<div class="step"><div><b>Paste it in Nusa</b><span>Open Settings from the tray, go to Ask Nusa and click Paste key. Nusa checks the key right away and shows Connected.</span></div></div>
+<div class="step"><div><b>Ask anything</b><span>Press <span class="kbd">Ctrl</span> + <span class="kbd">Alt</span> + <span class="kbd">Space</span>, type and press Enter. Press Tab for Translate.</span></div></div>
+</div>
+<p class="muted" style="margin-top:18px">On Google’s free tier, Google may use what you send to improve its services, so please don’t send anything sensitive.</p>
+</section>
+<section class="prose r" id="calendar" style="margin-top:70px"><h2>Connect Google Calendar <span class="tag pro">PRO</span></h2>
+<div class="steps">
+<div class="step"><div><b>Open your calendar’s settings</b><span>On a computer, open calendar.google.com, click the gear, choose Settings, then pick your calendar on the left.</span></div></div>
+<div class="step"><div><b>Copy the secret iCal address</b><span>Under Integrate calendar, copy the Secret address in iCal format. Keep it private.</span></div></div>
+<div class="step"><div><b>Paste it in Nusa</b><span>Open Settings from the tray, go to To-do and click Paste link under Google Calendar.</span></div></div>
+<div class="step"><div><b>Your day, in the notch</b><span>Events appear in To-do with a blue calendar mark, and Nusa reminds you before each one. Nusa only reads your calendar.</span></div></div>
+</div></section>
+<section class="prose r" id="faq" style="margin-top:70px"><h2>Questions</h2><details><summary>Is Nusa free?</summary><p>Yes. Nusa is free to download and use. Nusa Pro is an optional upgrade in the Microsoft Store. QRIS in Indonesia is coming soon.</p></details><details><summary>Which music players work?</summary><p>Any player that shows up in the Windows media overlay: Spotify, Apple Music, Windows Media Player, and most players in Chrome, Edge and Firefox, including YouTube.</p></details><details><summary>Why doesn’t a song have lyrics?</summary><p>Lyrics come from LRCLIB, a free community library. Popular songs almost always have synced lyrics; some local or newer songs don’t yet.</p></details><details><summary>Does Smart OCR need the internet?</summary><p>No. Smart OCR reads text with the text recognition built into Windows, right on your PC.</p></details><details><summary>Why does Nusa ask for my location?</summary><p>Only if you choose My location for prayer times. It is used on your PC, and shared, rounded to about 1 km, with MET Norway only if you use the Weather widget. You can pick a city instead.</p></details><details><summary>Will it slow down my PC?</summary><p>No. Nusa only draws while something on it is moving. When it’s idle it uses no CPU or GPU at all.</p></details><details><summary>My antivirus flagged the installer. Is it safe?</summary><p>Nusa listens for the volume, brightness, Caps Lock and language keys to show their overlays, which a few antivirus tools treat with suspicion. It never records or sends what you type. The Microsoft Store version avoids these warnings.</p></details><details><summary>How do I quit or stop it starting with Windows?</summary><p>Click the Nusa icon in the system tray, near the clock. From there you can turn off Start with Windows, or choose Exit.</p></details></section>
+<section class="prose r" id="feedback" style="margin-top:70px"><h2>Tell me what you think</h2>
+<p>Found a bug, or have an idea for a feature? I read every message.</p>
+<form class="fb" novalidate>
+<label class="hp" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+<textarea name="msg" maxlength="1500" placeholder="Your feedback or idea" aria-label="Your feedback or idea" required></textarea>
+<input type="text" name="contact" maxlength="120" placeholder="Email or social handle (optional, if you’d like a reply)" aria-label="Contact, optional">
+<div class="row"><span class="msg" aria-live="polite"></span><button type="submit">Send feedback</button></div>
+</form>
+<p class="muted" style="margin-top:18px">Or email <a href="mailto:citoxstd@gmail.com">citoxstd@gmail.com</a>.</p>
+</section>
+</div>
+</main>
+<footer><div class="wrap">
+<span>© 2026 Nusa · Lyrics by <a href="https://lrclib.net">LRCLIB</a> · Weather data from <a href="https://www.met.no/en">MET Norway</a> (CC BY 4.0)</span>
+<span><a href="../privacy/">Privacy</a> · <a href="../help/">Help</a> · <a href="../download/">Download</a> · <a href="https://github.com/rama2555/nusa">GitHub</a></span>
+</div></footer>
+<script src="../assets/i18n.js"></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
