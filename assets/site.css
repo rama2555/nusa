@@ -859,8 +859,3 @@ footer a{color:var(--mu)}
 .mnx .mn.lyx::before,.mnx .mn.lyx::after{transition:none;width:calc(var(--e) + 1px)}
 .mnx .mn.lyx::before{right:calc(100% - 1px)}
 .mnx .mn.lyx::after{left:calc(100% - 1px)}
-
-/* Pro · QRIS segera hadir (versi website 1.3.1) */
-.btn-soon{background:rgba(255,255,255,.1);color:rgba(245,245,247,.72);cursor:default;pointer-events:none}
-.buyc.soon{box-shadow:inset 0 0 0 1.5px rgba(48,209,88,.28)}
-.amt.amt-soon{color:rgba(245,245,247,.6)}

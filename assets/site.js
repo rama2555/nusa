@@ -6,10 +6,10 @@
 
   // ---- Release facts (one place) -------------------------------------------------------------
   const STORE_URL = "https://apps.microsoft.com/detail/9NQMSXF0N0WM";
-  const STORE_VER = "1.3.1";
-  const EXE_VER = "1.3.0";
-  const EXE_URL = "https://github.com/rama2555/nusa/releases/download/v1.3.0/NusaSetup.zip";
-  const EXE_SHA = "ea69b1ec2b9e125678f9e11148207e8c85e8e544c77856ed9f62a396d837b0c5";
+  const STORE_VER = "1.3.2";
+  const EXE_VER = "1.3.2";
+  const EXE_URL = "https://github.com/rama2555/nusa/releases/download/v1.3.2/NusaSetup.zip";
+  const EXE_SHA = "f481afd25ce6eac11ea76d760aab37c39745e03bda6927ba1fa70978049b342b";
   const QRIS_URL = "https://nusa-labs.myr.id/pl/nusa-pro"; // Mayar (Indonesia)
   const STORE_IDR = ""; // sengaja kosong: harga Store bisa berubah, website tidak bisa membacanya (aplikasi menghitung sendiri)
   const LICENSE_API = "https://nusa-license.nusa-labs.workers.dev";
