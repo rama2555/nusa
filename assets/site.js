@@ -6,13 +6,13 @@
 
   // ---- Release facts (one place) -------------------------------------------------------------
   const STORE_URL = "https://apps.microsoft.com/detail/9NQMSXF0N0WM";
-  const STORE_VER = "1.3.2";
+  const STORE_VER = "1.3.3";
   const EXE_VER = "1.3.2";
   const EXE_URL = "https://github.com/rama2555/nusa/releases/download/v1.3.2/NusaSetup.zip";
   const EXE_SHA = "f481afd25ce6eac11ea76d760aab37c39745e03bda6927ba1fa70978049b342b";
   const QRIS_URL = "https://nusa-labs.myr.id/pl/nusa-pro"; // Mayar (Indonesia)
   const STORE_IDR = ""; // sengaja kosong: harga Store bisa berubah, website tidak bisa membacanya (aplikasi menghitung sendiri)
-  const LICENSE_API = "https://nusa-license.nusa-labs.workers.dev";
+  const LICENSE_API = "https://license.nusalabs.app"; // 6 Des 2026: domain sendiri (workers.dev diblokir sebagian jaringan)
   const DONATE = { yapp: "https://yapp.ink/ramagstynt", paypal: "https://paypal.me/ramagstynt" };
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwrsu5rGlcaSi77gCB-_jLgVdytjtRnCSCrprfbFmDwOU95-PrtflpVFmZdacPWm27s/exec";
   $$(".js-store").forEach(a => { a.href = STORE_URL; a.target = "_blank"; a.rel = "noopener"; });
