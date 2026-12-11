@@ -13,7 +13,7 @@
   const QRIS_URL = "https://nusa-labs.myr.id/pl/nusa-pro"; // Mayar (Indonesia)
   const STORE_IDR = ""; // sengaja kosong: harga Store bisa berubah, website tidak bisa membacanya (aplikasi menghitung sendiri)
   const LICENSE_API = "https://license.nusalabs.app"; // 6 Des 2026: domain sendiri (workers.dev diblokir sebagian jaringan)
-  const DONATE = { yapp: "https://yapp.ink/ramagstynt", paypal: "https://paypal.me/ramagstynt" };
+  const DONATE = { yapp: "https://yapp.ink/ramagstynt" };
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwrsu5rGlcaSi77gCB-_jLgVdytjtRnCSCrprfbFmDwOU95-PrtflpVFmZdacPWm27s/exec";
   $$(".js-store").forEach(a => { a.href = STORE_URL; a.target = "_blank"; a.rel = "noopener"; });
   $$(".js-storever").forEach(e => e.textContent = STORE_VER);

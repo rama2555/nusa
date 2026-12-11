@@ -713,7 +713,6 @@ footer a{color:var(--mu)}
  background:#fff;color:#05060c;font-weight:700;font-size:16px;position:relative;transition:transform .3s cubic-bezier(.34,1.32,.5,1)}
 .donate a span{font-weight:500;color:#4a4f60;font-size:14px}
 .donate a i{font-style:normal;font-size:19px}
-.donate a .pp-img{height:24px;width:auto;display:block}
 .donate a::before{content:"";position:absolute;inset:40% 8% -14px;z-index:-1;border-radius:999px;background:linear-gradient(90deg,#19b8ff,#2d5bff 55%,#7b4bff);filter:blur(18px);opacity:.55;transition:opacity .3s}
 .donate a:hover{transform:translateY(-2px)}.donate a:hover::before{opacity:.85}
 .support-box,.donate{isolation:isolate}
