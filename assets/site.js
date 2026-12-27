@@ -6,7 +6,7 @@
 
   // ---- Release facts (one place) -------------------------------------------------------------
   const STORE_URL = "https://apps.microsoft.com/detail/9NQMSXF0N0WM";
-  const STORE_VER = "1.3.5";
+  const STORE_VER = "1.3.6";
   const EXE_VER = "1.3.6";
   const EXE_URL = "https://github.com/rama2555/nusa/releases/download/v1.3.6/NusaSetup.zip";
   const EXE_SHA = "9458de9818f62893904cfbd6433ea55a4325ab04ccf02735ccd7ec85e8dd0f1c";
