@@ -56,6 +56,20 @@
   const go = (p, w, h) => { page = p; W.t = w; H.t = h; };
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const sm = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+  // Nusa AI petals while thinking: open, turn and fold like the app (bloom in fx.rs)
+  const bloom = p => {
+    if (p < 0.12) return [1, 8, 1];
+    if (p < 0.55) { const q = (p - 0.12) / 0.43; return [1 - sm(q), 8 + 50 * sm(q), 1 - 0.82 * Math.sin(Math.PI * Math.min(q / 0.75, 1))]; }
+    if (p < 0.66) return [0, 58, 1];
+    const q = (p - 0.66) / 0.34, o = 1 - Math.pow(1 - q, 3); return [o, 58 - 50 * o, 1];
+  };
+  const petal = (el, i, m, u) => {   // u: seconds since thinking began
+    const [bc, tq, sx] = bloom((u / 2.5 + 0.6) % 1), me = sm(m), b = bc * me, r = 0.9 + 3.5 * b;
+    el.setAttribute("transform", `translate(26 24) scale(${(0.72 + 0.58 * m).toFixed(3)}) rotate(${(u * 137.5 + i * 60).toFixed(2)}) translate(0 ${(-r).toFixed(2)}) rotate(${(tq * me).toFixed(2)}) scale(${Math.max(sx, 0.08).toFixed(3)} ${(0.78 + 0.22 * b).toFixed(3)})`);
+    el.style.opacity = (m * (0.55 + 0.09 * i)).toFixed(3);
+  };
+  let think0 = 0, wasThinking = false, lyI = -1;
+  const lyOl = $('.fm-pg[data-p="lyrics"] .ly14 ol'), lyLi = lyOl ? [...lyOl.children] : [];
   const U = () => clamp((P - ASK0) / ASKN);           // progress inside Ask
   // Ask phases (fractions of the Ask chapter)
   const A_TYPE = 0.1, A_SEND = 0.36, A_ANS = 0.46, A_DONE = 0.9;
@@ -69,6 +83,7 @@
     else if (P < 5) go("widgets", 396, 172);
     else if (P < ASK0) go("todo", pages.todo.w, +pages.todo.el.dataset.h);
     else go("ask", 460, askH());
+    if (lyLi.length) { const li = Math.min(4, Math.max(1, 1 + Math.floor((P - 3) * 4))); if (li !== lyI) { lyI = li; lyLi.forEach((e, i) => e.classList.toggle("on", i === li)); lyOl.style.transform = `translateY(${41 - 30 * li}px)`; } }
     AK.t = DET.t = mode === "ask" ? 1 : 0;
     const c = Math.min(capEls.length - 1, Math.max(0, P < 2 ? 0 : Math.floor(P - 1)));
     if (c !== cap) { capEls.forEach((e, i) => e.classList.toggle("on", i === c)); cap = c; }
@@ -127,9 +142,9 @@
     const allShown = revealPos() > ansText.length; SMILE.t = allShown ? 1 : 0; FOOT.t = allShown ? 1 : 0;
     eyeT -= dt; if (eyeT <= 0) { BL.t = 1; if (eyeT < -0.09) { BL.t = 0; eyeT = 2.2 + Math.random() * 2.6; } }
     const m = Math.min(1, Math.max(0, MERGE.x)), sm = Math.min(1, Math.max(0, SMILE.x)) * (1 - m), lk = Math.min(1, Math.max(0, LOOK.x));
-    const shut = 1 - 0.9 * Math.min(1, Math.max(0, BL.x)), Kk = 0.85, rx = 4.2 * Kk, ry = Math.max(0.9, 6.2 * Kk * shut), open = ry / (6.2 * Kk);
+    const shut = 1 - 0.9 * Math.min(1, Math.max(0, BL.x)), Kk = 0.85 * (1 - 0.35 * m), rx = 4.2 * Kk, ry = Math.max(0.9, 6.2 * Kk * shut), open = ry / (6.2 * Kk);
     A.eyes.forEach((g, i) => {
-      const side = i ? 1 : -1, ex = 26 + side * 11 * Kk * (1 - m) + lk * 1.6;
+      const side = i ? 1 : -1, ex = 26 + side * 11 * Kk + lk * 1.6;
       g.setAttribute("transform", `translate(${ex} 24)`); g.style.opacity = 1 - m;
       const [hh, o, smp] = g.children;
       hh.setAttribute("rx", rx * 2.4); hh.setAttribute("ry", ry * 1.9 + 2); hh.style.opacity = 0.35 + 0.65 * open;
@@ -137,12 +152,8 @@
       smp.style.opacity = sm; smp.setAttribute("transform", `scale(${(0.8 + 0.2 * sm) * Kk})`);
     });
     A.spin.style.opacity = m;
-    if (m > 0.01) A.petals.forEach((p, i) => {
-      const ang = t * 5 + i * Math.PI / 3, ph = t * 4.2 - i * Math.PI / 3; let wv = 0.5 + 0.5 * Math.sin(ph); wv = wv * wv * (3 - 2 * wv);
-      const pk = 0.62 + 0.55 * wv, kk = 0.5 + 0.4 * m;
-      p.setAttribute("transform", `translate(26 24) rotate(${ang * 180 / Math.PI}) scale(${kk}) translate(0 ${-4.4 - 0.6 * wv}) scale(${pk})`);
-      p.style.opacity = m * (0.3 + 0.7 * wv);
-    });
+    if (thinking && !wasThinking) think0 = t; wasThinking = thinking;
+    if (m > 0.01) A.petals.forEach((p, i) => petal(p, i, m, t - think0));
     // card: separator, question bubble, answer with colour wave, footer
     const card = u >= A_SEND;
     if (!A.ans._top && bubH) { A.ans.style.top = (60 + bubH + 10) + "px"; A.ans._top = 1; }
@@ -246,7 +257,7 @@
     const ak = Math.min(1, Math.max(0, AK.x)), gl = Math.min(1, Math.max(0, GLOW.x));
     wave.style.opacity = ak;
     if (ak > 0.01) {
-      const w = g.x1 - g.x0, band = 30 * K, gh = band + 6 * K, kk = 0.3 + 0.7 * gl, bottom = g.dy + g.H_;
+      const w = g.x1 - g.x0, band = Math.min(36 + 34 * gl, H.x) * K, gh = band + 6 * K, kk = 0.3 + 0.7 * gl, bottom = g.dy + g.H_;
       const br = 0.5 - 0.5 * Math.cos(Math.PI * 2 * T / (gl > 0.5 ? 1.4 : 2.8)), b = (0.62 + 0.28 * br + 0.2 * gl) * kk;
       const flow = w * 0.35 * Math.sin(T * (0.9 + 0.8 * gl));
       grad.setAttribute("x1", g.x0 - w * 0.5 + flow); grad.setAttribute("x2", g.x1 + w * 0.5 + flow);

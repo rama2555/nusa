@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com https://license.nusalabs.app https://nusa-license.nusa-labs.workers.dev https://script.google.com https://script.googleusercontent.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Help · Nusa</title>
-<meta name="description" content="Connect Ask Nusa and Google Calendar, quick answers, and feedback.">
+<meta name="description" content="Connect Ask Nusa and Google Calendar, fix slow animations, quick answers, and feedback.">
 <meta name="theme-color" content="#050608">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Help · Nusa">
@@ -13,8 +13,8 @@
 <meta property="og:image" content="https://nusalabs.app/assets/nusa-icon.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/site.css?v=1.3.6">
-<link rel="preload" as="image" href="../assets/wallpaper.webp">
+<link rel="stylesheet" href="../assets/site.css?v=1.4d">
+<link rel="preload" as="image" href="../assets/wall-1.4.webp">
 </head>
 <body>
 <header class="nav"><div class="wrap">
@@ -29,14 +29,13 @@
 <p class="lede r">Set up the Pro features in a few steps, find quick answers, or send a message.</p>
 </div></section>
 <div class="wrap">
-<section class="prose r" id="ask-nusa" style="margin-top:70px"><h2>Connect Ask Nusa <span class="tag pro">PRO</span></h2>
-<div class="steps">
-<div class="step"><div><b>Open Google AI Studio</b><span>Go to aistudio.google.com, sign in with your Google account and choose Get API key. A key for the free tier costs nothing.</span></div></div>
-<div class="step"><div><b>Create and copy your key</b><span>Choose Create API key, then Copy. Keep it private: it works like a password for your Gemini quota.</span></div></div>
-<div class="step"><div><b>Paste it in Nusa</b><span>Open Settings from the tray, go to Ask Nusa and click Paste key. Nusa checks the key right away and shows Connected.</span></div></div>
-<div class="step"><div><b>Ask anything</b><span>Press <span class="kbd">Ctrl</span> + <span class="kbd">Alt</span> + <span class="kbd">Space</span>, type and press Enter. Press Tab for Translate.</span></div></div>
-</div>
-<p class="muted" style="margin-top:18px">On Google’s free tier, Google may use what you send to improve its services, so please don’t send anything sensitive.</p>
+<section id="ask-nusa" style="margin-top:70px"><div class="prose r"><h2>Connect Ask Nusa <span class="tag pro">PRO</span></h2><p>Ask Nusa runs on your own Google Gemini key. A free tier key costs nothing, and setting it up takes about two minutes.</p></div>
+<ol class="qsteps"><li class="r" style="--d:0.00s"><div class="q-art"><div class="m-fix notr"><div class="m-win ai-w"><p class="ai-url">aistudio.google.com</p><p class="m-title">API keys</p><i class="m-get ai-new">+ Create API key</i><div class="m-row m-ghost"><span><b>No keys yet</b></span></div></div><span class="m-c" style="left:190px;top:52px"><svg class="m-cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8.2-6.2 1.3 3.6 6.8-2.6 1.4-3.6-6.9L5 18z"/></svg></span></div></div><b><span class="q-n">1</span>Open Google AI Studio</b><p>Go to aistudio.google.com and sign in with your Google account. Open API keys, then choose Create API key.</p></li><li class="r" style="--d:0.06s"><div class="q-art"><div class="m-fix notr"><div class="m-win ai-w"><p class="ai-url">aistudio.google.com</p><p class="m-title">API keys</p><div class="m-row"><span><b>My key</b><small>••••••••••••••••</small></span><i class="m-get">Copy</i></div><p class="ai-ok">✓ Copied</p></div><span class="m-c" style="left:185px;top:95px"><svg class="m-cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8.2-6.2 1.3 3.6 6.8-2.6 1.4-3.6-6.9L5 18z"/></svg></span></div></div><b><span class="q-n">2</span>Copy your key</b><p>Follow the short dialog, then choose Copy. Keep the key private: it works like a password for your Gemini quota.</p></li><li class="r" style="--d:0.12s"><div class="q-art"><div class="m-fix notr"><div class="ai-dark"><b>Connect an AI to start</b><small>Google Gemini · Free key</small><i class="ai-in">Paste your API key here<u>Ctrl + V</u></i></div></div></div><b><span class="q-n">3</span>Paste it in Nusa</b><p>Press <span class="kbd">Ctrl</span> + <span class="kbd">Alt</span> + <span class="kbd">Space</span>. Nusa asks for your key: press <span class="kbd">Ctrl</span> + <span class="kbd">V</span>, and it checks the key right away.</p></li><li class="r" style="--d:0.18s"><div class="q-art"><div class="m-fix notr"><div class="ai-dark ai-pill"><span class="ai-eyes"><u></u><u></u></span><em>Ask Nusa anything</em></div><p class="ai-con">✓ Google Gemini connected</p></div></div><b><span class="q-n">4</span>Ask anything</b><p>When you see Google Gemini connected, every AI feature in Nusa is ready: Ask Nusa, Translate, Selected text and the writing tools in Notes.</p></li></ol>
+<div class="prose r"><p class="muted" style="margin-top:22px">You can also paste, change or remove your key in Settings › Ask Nusa. On Google’s free tier, Google may use what you send to improve its services, so please don’t send anything sensitive.</p>
+<details><summary>Nusa says my key doesn’t work</summary><p>Copy the whole key again, without spaces before or after it. If AI Studio asks you to verify your account or project first, finish that step and try again. A work or school Google account may block AI Studio; a personal account usually works.</p></details>
+<details><summary>Nusa says I’ve reached a limit</summary><p>Google’s free tier allows a limited number of requests. Wait a little and try again, or check your usage in AI Studio.</p></details>
+<details><summary>Who can use the AI features?</summary><p>AI features are for people 18 and older. Please follow your school’s or workplace’s rules when you use them. AI answers can be wrong, so check important information.</p></details>
+<details id="report-ai"><summary>How do I report an AI answer?</summary><p>Email <a href="mailto:citoxstd@gmail.com?subject=Report%20an%20AI%20answer">citoxstd@gmail.com</a> with a screenshot or a short description of the answer. Every report is reviewed. Remove any personal information first.</p></details></div>
 </section>
 <section class="prose r" id="calendar" style="margin-top:70px"><h2>Connect Google Calendar <span class="tag pro">PRO</span></h2>
 <div class="steps">
@@ -45,7 +44,16 @@
 <div class="step"><div><b>Paste it in Nusa</b><span>Open Settings from the tray, go to To-do and click Paste link under Google Calendar.</span></div></div>
 <div class="step"><div><b>Your day, in the notch</b><span>Events appear in To-do with a blue calendar mark, and Nusa reminds you before each one. Nusa only reads your calendar.</span></div></div>
 </div></section>
-<section class="prose r" id="faq" style="margin-top:70px"><h2>Questions</h2><details><summary>Is Nusa free?</summary><p>Yes. Nusa is free to download and use. Nusa Pro is an optional upgrade in the Microsoft Store, or with QRIS in Indonesia.</p></details><details><summary>How do I activate a license key?</summary><p>Open Settings › Nusa Pro, choose Enter license key, paste the key from your email and press Activate. See the Nusa Pro page for resets and refunds.</p></details><details><summary>Which music players work?</summary><p>Any player that shows up in the Windows media overlay: Spotify, Apple Music, Windows Media Player, and most players in Chrome, Edge and Firefox, including YouTube.</p></details><details><summary>Why doesn’t a song have lyrics?</summary><p>Lyrics come from LRCLIB, a free community library. Popular songs almost always have synced lyrics; some local or newer songs don’t yet.</p></details><details><summary>Does Smart OCR need the internet?</summary><p>No. Smart OCR reads text with the text recognition built into Windows, right on your PC.</p></details><details><summary>Why does Nusa ask for my location?</summary><p>Only if you choose My location for prayer times. It is used on your PC, and shared, rounded to about 1 km, with MET Norway only if you use the Weather widget. You can pick a city instead.</p></details><details><summary>Will it slow down my PC?</summary><p>No. Nusa only draws while something on it is moving. When it’s idle it uses no CPU or GPU at all.</p></details><details><summary>My antivirus flagged the installer. Is it safe?</summary><p>Nusa listens for the volume, brightness, Caps Lock and language keys to show their overlays, which a few antivirus tools treat with suspicion. It never records or sends what you type. The Microsoft Store version avoids these warnings.</p></details><details><summary>How do I quit or stop it starting with Windows?</summary><p>Click the Nusa icon in the system tray, near the clock. From there you can turn off Start with Windows, or choose Exit.</p></details></section>
+<section class="prose r" id="slow-animations" style="margin-top:70px"><h2>Animations look slow or choppy</h2>
+<p>If your PC has an NVIDIA graphics card, a driver setting may be limiting Nusa. Nusa counts as a background app, so Background Application Max Frame Rate slows its drawing. Nusa 1.4 keeps animations at the right speed, but they only look fully smooth with this limit off.</p>
+<div class="steps">
+<div class="step"><div><b>Open NVIDIA Control Panel</b><span>Search for it in Start, then choose Manage 3D settings on the left.</span></div></div>
+<div class="step"><div><b>Turn the limit off</b><span>Under Global Settings, find Background Application Max Frame Rate, set it to Off and click Apply.</span></div></div>
+<div class="step"><div><b>Restart Nusa</b><span>Click the Nusa icon in the system tray, choose Exit, then open Nusa again.</span></div></div>
+</div>
+<p class="muted" style="margin-top:18px">No NVIDIA card, or still slow? Send a message below with your graphics card, your display’s refresh rate and your Nusa version.</p>
+</section>
+<section class="prose r" id="faq" style="margin-top:70px"><h2>Questions</h2><details><summary>Is Nusa free?</summary><p>Yes. Nusa is free to download and use. Nusa Pro is an optional upgrade in the Microsoft Store, or with QRIS in Indonesia.</p></details><details><summary>How do I activate a license key?</summary><p>Open Settings › Nusa Pro, choose Enter license key, paste the key from your email and press Activate. See the Nusa Pro page for resets and refunds.</p></details><details><summary>Which music players work?</summary><p>Any player that shows up in the Windows media overlay: Spotify, Apple Music, Windows Media Player, and most players in Chrome, Edge and Firefox, including YouTube.</p></details><details><summary>Why doesn’t a song have lyrics?</summary><p>Lyrics come from LRCLIB, a free community library. Popular songs almost always have synced lyrics; some local or newer songs don’t yet.</p></details><details><summary>Where are my notes saved?</summary><p>Only on your PC. Nusa doesn’t upload or sync them. To see the file, open Settings › Notes and choose Show folder. The free version keeps 3 notes, and Nusa Pro keeps up to 200.</p></details><details><summary>Can I change the shortcuts?</summary><p>Yes. In Settings, click the shortcut you want to change and press the keys you like. It saves by itself.</p></details><details><summary>Does Smart OCR need the internet?</summary><p>No. Smart OCR reads text with the text recognition built into Windows, right on your PC.</p></details><details><summary>Why does Nusa ask for my location?</summary><p>Only if you choose My location for prayer times. It is used on your PC, and shared, rounded to about 1 km, with MET Norway only if you use the Weather widget. You can pick a city instead.</p></details><details><summary>Will it slow down my PC?</summary><p>No. Nusa only draws while something on it is moving. When it’s idle it uses no CPU or GPU at all.</p></details><details><summary>My antivirus flagged the installer. Is it safe?</summary><p>Nusa listens for the volume, brightness, Caps Lock and language keys to show their overlays, which a few antivirus tools treat with suspicion. It never records or sends what you type. The Microsoft Store version avoids these warnings.</p></details><details><summary>How do I quit or stop it starting with Windows?</summary><p>Click the Nusa icon in the system tray, near the clock. From there you can turn off Start with Windows, or choose Exit.</p></details></section>
 <section class="prose r" id="feedback" style="margin-top:70px"><h2>Tell me what you think</h2>
 <p>Found a bug, or have an idea for a feature? I read every message.</p>
 <form class="fb" novalidate>
@@ -62,7 +70,7 @@
 <span>© 2026 Nusa · Lyrics by <a href="https://lrclib.net">LRCLIB</a> · Weather data from <a href="https://www.met.no/en">MET Norway</a> (CC BY 4.0)</span>
 <span><a href="../privacy/">Privacy</a> · <a href="../help/">Help</a> · <a href="../download/">Download</a> · <a href="https://github.com/rama2555/nusa">GitHub</a></span>
 </div></footer>
-<script src="../assets/i18n.js?v=1.3.6"></script>
-<script src="../assets/site.js?v=1.3.6" defer></script>
+<script src="../assets/i18n.js?v=1.4d"></script>
+<script src="../assets/site.js?v=1.4d" defer></script>
 </body>
 </html>

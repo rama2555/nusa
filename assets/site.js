@@ -6,10 +6,10 @@
 
   // ---- Release facts (one place) -------------------------------------------------------------
   const STORE_URL = "https://apps.microsoft.com/detail/9NQMSXF0N0WM";
-  const STORE_VER = "1.3.6";
-  const EXE_VER = "1.3.6";
-  const EXE_URL = "https://github.com/rama2555/nusa/releases/download/v1.3.6/NusaSetup.zip";
-  const EXE_SHA = "9458de9818f62893904cfbd6433ea55a4325ab04ccf02735ccd7ec85e8dd0f1c";
+  const STORE_VER = "1.4";
+  const EXE_VER = "1.4.0";
+  const EXE_URL = "https://github.com/rama2555/nusa/releases/download/v1.4.0/NusaSetup.zip";
+  const EXE_SHA = "4002a83482d8ccafa2a3225413bed5b2286d05773ab05eb1c61cfd7f996c3e6b";
   const QRIS_URL = "https://nusa-labs.myr.id/pl/nusa-pro"; // Mayar (Indonesia)
   const STORE_IDR = ""; // sengaja kosong: harga Store bisa berubah, website tidak bisa membacanya (aplikasi menghitung sendiri)
   const LICENSE_API = "https://license.nusalabs.app"; // 6 Des 2026: domain sendiri (workers.dev diblokir sebagian jaringan)
@@ -19,7 +19,8 @@
   $$(".js-storever").forEach(e => e.textContent = STORE_VER);
   $$(".js-exever").forEach(e => e.textContent = EXE_VER);
   $$(".js-exe").forEach(a => a.href = EXE_URL);
-  $$(".js-sha").forEach(e => e.textContent = EXE_SHA);
+  $$(".js-sha").forEach(e => { e.textContent = EXE_SHA; if (!EXE_SHA) e.parentElement.hidden = true; });
+  $$(".js-vt").forEach(a => { if (!EXE_SHA) a.parentElement.hidden = true; });
   $$(".js-vt").forEach(a => a.href = "https://www.virustotal.com/gui/file/" + EXE_SHA);
   $$(".js-qris").forEach(a => { a.href = QRIS_URL; a.target = "_blank"; a.rel = "noopener"; });
   $$(".js-storeidr").forEach(e => { if (STORE_IDR) e.textContent = STORE_IDR; else e.remove(); });

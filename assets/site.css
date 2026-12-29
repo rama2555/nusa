@@ -68,7 +68,7 @@ h1,h2,h3{margin:0;color:var(--ink);letter-spacing:-.045em}
 .fit{position:relative;margin:0 auto}
 .fit>.fiti{position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(var(--fs,1))}
 /* Screen + notch (Nusa UI) */
-.screen{position:absolute;inset:0;border-radius:34px;overflow:hidden;background:#20184a url(wallpaper.webp) center 30%/cover;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 60px 140px -50px rgba(70,90,255,.55)}
+.screen{position:absolute;inset:0;border-radius:34px;overflow:hidden;background:#0d0f3f url(wall-1.4.webp) center 30%/cover;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 60px 140px -50px rgba(70,90,255,.55)}
 .screen::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 0%,rgba(5,6,8,0) 32%)}
 .notch{position:absolute;left:50%;top:0;transform:translateX(-50%);background:#000;border-radius:0 0 24px 24px;z-index:2}
 .notch::before,.notch::after{content:"";position:absolute;top:0;width:22px;height:22px;background:#000}
@@ -217,7 +217,7 @@ footer a{color:var(--mu)}
  background:linear-gradient(#3a3d45,#24262c 14px);padding:2px}
 .lp::before{content:"";position:absolute;inset:2px;border-radius:24px 24px 0 0;background:#050506}
 .lp-cam{position:absolute;z-index:2;left:50%;top:6px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#2b3a55,#0b0f18)}
-.lp-scr{position:absolute;left:16px;right:16px;top:16px;bottom:0;border-radius:12px 12px 0 0;overflow:hidden;background:#20184a url(wallpaper.webp) center -360px/100% auto}
+.lp-scr{position:absolute;left:16px;right:16px;top:16px;bottom:0;border-radius:12px 12px 0 0;overflow:hidden;background:#0d0f3f url(wall-1.4.webp) center top/100% 440px no-repeat}
 .lp-scr .mnx,.lp-scr .tdn,.lp-scr .prn,.lp-scr .wgn{position:absolute;left:50%;top:0;transform:translateX(-50%)}
 .tdn{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;letter-spacing:0}
 .tdn span{letter-spacing:0}
@@ -479,7 +479,7 @@ footer a{color:var(--mu)}
 .film{position:relative;width:min(1200px,calc(100% - 32px));margin:0 auto clamp(36px,5vw,64px)}
 .film>.fit{margin:0 auto}
 .fm-stage{background:#000;border-radius:clamp(18px,2.4vw,30px);overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.05),0 60px 140px -60px rgba(70,90,255,.45)}
-.fm-wall{position:absolute;inset:0;background:#0b0a1c url(wallpaper.webp) center 34%/cover;filter:brightness(.34) saturate(1.15);opacity:0;transition:opacity 1.6s cubic-bezier(.4,0,.2,1)}
+.fm-wall{position:absolute;inset:0;background:#0b0a1c url(wall-1.4.webp) center top/100% 90% no-repeat;filter:brightness(.34) saturate(1.15);opacity:0;transition:opacity 1.6s cubic-bezier(.4,0,.2,1)}
 .fm-vig{position:absolute;inset:0;background:radial-gradient(120% 95% at 50% -10%,transparent 45%,rgba(0,0,0,.55) 100%),linear-gradient(to top,#000 0%,transparent 34%)}
 .fm-svg,.fm-clip{position:absolute;left:50%;top:0;width:1200px;height:600px;margin-left:-600px;overflow:visible}
 .fm-pg{position:absolute;left:0;top:0;visibility:hidden;opacity:0;will-change:transform,opacity;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
@@ -858,3 +858,52 @@ footer a{color:var(--mu)}
 .mnx .mn.lyx::before,.mnx .mn.lyx::after{transition:none;width:calc(var(--e) + 1px)}
 .mnx .mn.lyx::before{right:calc(100% - 1px)}
 .mnx .mn.lyx::after{left:calc(100% - 1px)}
+
+/* ===== Home 1.4: status row, player, lyrics, new feature cards ===== */
+.h14{position:absolute;transform:translate(-100%,-50%);font:700 16px/1 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:#fff;white-space:nowrap}
+.h14r{position:absolute;transform:translate(-50%,-50%)}.h14r .hring{display:block}
+.cov{position:absolute;width:62px;height:62px;border-radius:13px;background:url(cover-1.4.webp) center/cover;box-shadow:inset 0 0 0 .6px rgba(255,255,255,.14)}
+.pbar{position:absolute;top:104.25px;height:5.5px;border-radius:2.75px;overflow:hidden}.pbar i{display:block;height:100%;border-radius:2.75px;background:#fff}
+.ly14{position:absolute;left:258px;top:40px;width:248px;height:120px;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 15%,#000 85%,transparent);mask:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
+.ly14 ol{list-style:none;margin:0;padding:0 0 0 6px;transform:translateY(-19px);transition:transform .7s cubic-bezier(.34,1.32,.5,1)}
+.ly14 li{height:30px;font:700 16px/30px "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:#fff;white-space:nowrap;opacity:.28;transform:scale(.93);transform-origin:0 50%;transition:opacity .5s,transform .5s}
+.ly14 li.on{opacity:1;transform:none}
+.ly14l{position:absolute;left:0;right:0;bottom:0;height:62%;border-radius:0 0 32px 32px;background:linear-gradient(to top,rgba(33,65,140,.92),rgba(33,65,140,.42) 30%,rgba(33,65,140,.1) 62%,transparent)}
+.mnx .mn.lyx .l-lyrics .ly14l{border-radius:0}
+.fm-amb .b1{background:radial-gradient(closest-side,rgba(45,110,255,.5),rgba(45,110,255,.2) 45%,rgba(45,110,255,0))}
+.card-dev .dvis{margin:auto -32px -30px;padding:30px 0 0}
+.n14{position:absolute;left:50%;top:0;display:block}
+.card .tags .tag{line-height:1.25}
+/* a card with two features: the one being shown stays bright */
+.feat{list-style:none;text-wrap:pretty;margin:10px 0 0;padding:0;font-size:17px;line-height:1.45;color:var(--mu)}
+.feat li{transition:opacity .45s var(--ease)}.feat li+li{margin-top:8px}.feat li.off{opacity:.38}
+.feat b{color:var(--ink);font-weight:600}
+.feat .tag,.also .tag{padding:2px 7px;font-size:10px;vertical-align:2px;margin-left:4px}
+/* the rest, as a plain list */
+.also{margin-top:72px}
+.also-t{margin:0;font-size:15px;font-weight:600;color:var(--dim)}
+.also ul{list-style:none;margin:18px 0 0;padding:26px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:28px 32px}
+.also b{font-size:17px;font-weight:600;color:var(--ink)}
+.also li p{margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--mu)}
+@media (max-width:1000px){.also ul{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.also{margin-top:48px}.also ul{grid-template-columns:1fr;gap:20px}}
+.card-dev .fitd>.fiti{-webkit-mask:linear-gradient(#000 76%,transparent);mask:linear-gradient(#000 76%,transparent)}
+[data-demo="pray"] .fitd>.fiti{-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+.tag.new{color:#04240d}
+
+.q-art,.m-fix .m-wall{background:linear-gradient(#e6effe,#9cc3fe 45%,#3d74f0)!important}
+
+/* Help 1.4: langkah menghubungkan kunci AI */
+.ai-w{left:10px;top:14px;width:200px;height:132px;overflow:hidden}
+.ai-url{margin:0;padding:5px 10px;background:#eceef4;font-size:8.5px;color:#6b6b73}
+.ai-new{position:absolute;right:10px;top:26px;font-size:9.5px;padding:5px 11px}
+.ai-w .m-row{margin-top:12px}.ai-w .m-row .m-get{font-size:9.5px;padding:5px 12px}
+.ai-ok,.ai-con{margin:0;font-size:9.5px;font-weight:700;color:#1f8a3b}.ai-ok{padding:2px 12px;text-align:right}
+.ai-dark{position:absolute;left:8px;top:22px;width:204px;height:116px;padding:18px 14px;border-radius:20px;background:#050507;color:#fff;text-align:center;box-shadow:0 14px 30px rgba(20,24,60,.35)}
+.ai-dark b{display:block;font-size:12.5px}.ai-dark small{display:block;margin-top:4px;font-size:9px;color:rgba(255,255,255,.55)}
+.ai-in{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(120,140,255,.7);font-style:normal;font-size:9px;color:rgba(255,255,255,.75)}
+.ai-in u{text-decoration:none;padding:2px 6px;border-radius:5px;background:rgba(255,255,255,.16);color:#fff;font-weight:700;font-size:8.5px}
+.ai-pill{top:48px;height:40px;padding:0 16px;border-radius:20px;display:flex;align-items:center;gap:12px}
+.ai-pill em{font-style:normal;font-size:11px;color:rgba(255,255,255,.55)}
+.ai-eyes{display:flex;gap:5px}.ai-eyes u{width:6px;height:10px;border-radius:3px;background:#fff;box-shadow:0 0 8px rgba(120,170,255,.9)}
+.ai-con{position:absolute;left:0;right:0;top:100px;text-align:center}

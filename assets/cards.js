@@ -64,7 +64,7 @@
     const on = clamp(this.waveOn.x); this.wave.setAttribute("opacity", on.toFixed(3));
     if (on > 0.005) {   // Ask::draw_wave / Pray wave: blue→violet light at the base, flowing, brighter while working
       const w = g.x1 - g.x0, gl = clamp(this.GL.x), bottom = g.dy + g.h;
-      const band = this.waveKind === "pray" ? g.h * 0.95 : 30, gh = this.waveKind === "pray" ? g.h * 0.95 : band + 6;
+      const band = this.waveKind === "pray" ? g.h * 0.95 : Math.min(36 + 34 * gl, g.h), gh = this.waveKind === "pray" ? g.h * 0.95 : band + 6;
       const br = 0.5 - 0.5 * Math.cos(Math.PI * 2 * T / (gl > 0.5 ? 1.4 : 2.8)), kk = this.waveKind === "pray" ? 1 : 0.3 + 0.7 * gl;
       const b = this.waveKind === "pray" ? 0.5 + 0.35 * br : (0.62 + 0.28 * br + 0.2 * gl) * kk;
       const flow = w * 0.35 * Math.sin(T * (0.9 + 0.8 * gl));
@@ -81,6 +81,18 @@
     return g;
   };
 
+  // Nusa AI petals while thinking: open, turn and fold like the app (bloom in fx.rs)
+  const bloom = p => {
+    if (p < 0.12) return [1, 8, 1];
+    if (p < 0.55) { const q = (p - 0.12) / 0.43; return [1 - sm(q), 8 + 50 * sm(q), 1 - 0.82 * Math.sin(Math.PI * Math.min(q / 0.75, 1))]; }
+    if (p < 0.66) return [0, 58, 1];
+    const q = (p - 0.66) / 0.34, o = 1 - Math.pow(1 - q, 3); return [o, 58 - 50 * o, 1];
+  };
+  const petal = (el, i, m, u) => {   // u: seconds since thinking began
+    const [bc, tq, sx] = bloom((u / 2.5 + 0.6) % 1), me = sm(m), b = bc * me, r = 0.9 + 3.5 * b;
+    el.setAttribute("transform", `translate(26 24) scale(${(0.72 + 0.58 * m).toFixed(3)}) rotate(${(u * 137.5 + i * 60).toFixed(2)}) translate(0 ${(-r).toFixed(2)}) rotate(${(tq * me).toFixed(2)}) scale(${Math.max(sx, 0.08).toFixed(3)} ${(0.78 + 0.22 * b).toFixed(3)})`);
+    el.style.opacity = (m * (0.55 + 0.09 * i)).toFixed(3);
+  };
   // ---------- Ask card parts (eyes, caret, sentence colour wave) ----------
   const WAVE = ["rgba(168,107,255,.30)", "rgba(138,97,255,.62)", "rgba(92,117,255,.85)", "rgba(51,158,255,.95)", "rgb(97,204,255)", "rgb(189,230,255)"];
   const WHITE = "rgba(255,255,255,.94)";
@@ -137,9 +149,9 @@
     A.SMILE.t = st.done ? 1 : 0; A.FOOT.t = st.done ? 1 : 0;
     A.eyeT -= dt; if (A.eyeT <= 0) { A.BL.t = 1; if (A.eyeT < -0.09) { A.BL.t = 0; A.eyeT = 2.2 + Math.random() * 2.6; } }
     const m = clamp(A.MERGE.x), smv = clamp(A.SMILE.x) * (1 - m), lk = clamp(A.LOOK.x);
-    const shut = 1 - 0.9 * clamp(A.BL.x), Kk = 0.85, rx = 4.2 * Kk, ry = Math.max(0.9, 6.2 * Kk * shut), open = ry / (6.2 * Kk);
+    const shut = 1 - 0.9 * clamp(A.BL.x), Kk = 0.85 * (1 - 0.35 * m), rx = 4.2 * Kk, ry = Math.max(0.9, 6.2 * Kk * shut), open = ry / (6.2 * Kk);
     A.eyes.forEach((g, i) => {
-      const side = i ? 1 : -1, ex = 26 + side * 11 * Kk * (1 - m) + lk * 1.6;
+      const side = i ? 1 : -1, ex = 26 + side * 11 * Kk + lk * 1.6;
       g.setAttribute("transform", `translate(${ex} 24)`); g.style.opacity = 1 - m;
       const [hh, o, smp] = g.children;
       hh.setAttribute("rx", rx * 2.4); hh.setAttribute("ry", ry * 1.9 + 2); hh.style.opacity = 0.35 + 0.65 * open;
@@ -147,11 +159,8 @@
       smp.style.opacity = smv; smp.setAttribute("transform", `scale(${(0.8 + 0.2 * smv) * Kk})`);
     });
     A.spin.style.opacity = m;
-    if (m > 0.01) A.petals.forEach((p, i) => {
-      const ang = T * 5 + i * Math.PI / 3; let wv = 0.5 + 0.5 * Math.sin(T * 4.2 - i * Math.PI / 3); wv = wv * wv * (3 - 2 * wv);
-      p.setAttribute("transform", `translate(26 24) rotate(${ang * 180 / Math.PI}) scale(${0.5 + 0.4 * m}) translate(0 ${-4.4 - 0.6 * wv}) scale(${0.62 + 0.55 * wv})`);
-      p.style.opacity = m * (0.3 + 0.7 * wv);
-    });
+    if (st.thinking && !A.wasT) A.t0 = T; A.wasT = st.thinking;
+    if (m > 0.01) A.petals.forEach((p, i) => petal(p, i, m, T - (A.t0 || 0)));
     const card = st.card;
     A.sep.style.opacity = card ? 1 : 0; if (A.bub) A.bub.style.opacity = st.sent ? 1 : 0;
     A.ans.style.opacity = st.ri >= 0 ? 1 : 0; A.paint(st.ri);
@@ -276,7 +285,7 @@
         box.style.transform = `translate(${CX - 322}px, 0)`;
         L.style.transform = `translateX(${(132 * (1 - o)).toFixed(2)}px)`;
         C.style.opacity = (oc * oc).toFixed(3); C.style.transform = `translateX(${(24 * (1 - o)).toFixed(2)}px)`;
-        D.style.transform = `translateY(${(-27 * (1 - (N.H.x - 172) / 27)).toFixed(2)}px)`;
+        D.style.opacity = (1 - oc).toFixed(3); D.style.transform = `translateY(${(-27 * (1 - (N.H.x - 172) / 27)).toFixed(2)}px)`;
         const a3 = A3.x;
         R3.style.opacity = clamp(a3).toFixed(3); R3.style.transform = `translateY(${(8 * (1 - a3)).toFixed(2)}px)`;
         CNT.classList.toggle("up", A3.t > 0);
@@ -293,8 +302,8 @@
   function lyricsDemo(card) {
     const mn = card.querySelector(".mn.lyx"); if (!mn) return;
     const pill = mn.querySelector(".l-pill"), ptx = mn.querySelector(".ptx"), hero = mn.querySelector(".lhero");
-    const lays = [mn.querySelector(".l-hdr"), mn.querySelector(".l-lyrics")];
-    const ol = mn.querySelector(".lyr ol"), lis = [...ol.children], i0 = Math.max(0, lis.findIndex(l => l.classList.contains("on")));
+    const lays = [mn.querySelector(".l-lyrics")];
+    const ol = mn.querySelector(".ly14 ol"), lis = [...ol.children], i0 = Math.max(0, lis.findIndex(l => l.classList.contains("on")));
     const base = parseFloat((ol.style.transform.match(/-?[\d.]+/) || [0])[0]) || 0;
     const O = spring(0, 300, 25.6);
     const lerp = (a, b, u) => a + (b - a) * u;
@@ -319,9 +328,9 @@
         l.style.filter = c > 0.001 && c < 0.999 ? `blur(${(7 * (1 - c)).toFixed(2)}px)` : "none";
       });
       const s = lerp(22, 62, q), bl = Math.min(2.4, Math.abs(O.v) * 0.35);
-      hero.style.left = lerp(6, 22, q).toFixed(2) + "px"; hero.style.top = lerp(6, 36, q).toFixed(2) + "px";
+      hero.style.left = lerp(6, 22, q).toFixed(2) + "px"; hero.style.top = lerp(6, 24, q).toFixed(2) + "px";
       hero.style.width = hero.style.height = s.toFixed(2) + "px";
-      hero.style.borderRadius = lerp(6, 10, clamp(q)).toFixed(2) + "px";
+      hero.style.borderRadius = lerp(6, 13, clamp(q)).toFixed(2) + "px";
       hero.style.filter = bl > 0.05 ? `blur(${bl.toFixed(2)}px)` : "none";
     };
     const demo = {
